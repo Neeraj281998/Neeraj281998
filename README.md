@@ -34,6 +34,7 @@ Currently seeking **Backend / AI Engineer roles** — Dublin, United Kingdom, or
 ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=github-actions&logoColor=white)
 ![Redis](https://img.shields.io/badge/redis-%23DD0031.svg?style=for-the-badge&logo=redis&logoColor=white)
 ![Git](https://img.shields.io/badge/git-%23F05033.svg?style=for-the-badge&logo=git&logoColor=white)
+![Cloudflare Workers](https://img.shields.io/badge/Cloudflare_Workers-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)
 
 ### AI & LLMs
 ![Claude API](https://img.shields.io/badge/Claude_API-CC785C?style=for-the-badge)
@@ -189,6 +190,32 @@ def analyze(plan):
 
 ---
 
+## 🚌 Dublin Bus Live — Real-Time Bus Tracker
+**Real-Time Data · Edge Computing on Cloudflare Workers**
+
+I kept standing at the bus stop with no idea whether my bus was 2 minutes away or 20. So I built my own live map: pick a route and you see every bus on it, which way it's heading, and whether the nearest one is coming towards your stop. I use it every day.
+
+<p align="center"><img src="https://raw.githubusercontent.com/Neeraj281998/Neeraj281998.github.io/main/dublinBus.jpg" width="560" alt="Dublin Bus Live: 39A buses across Dublin with direction arrows"></p>
+
+### ✦ Engineering Decisions
+- **One upstream call, many viewers.** A Cloudflare Worker keeps the NTA API key server-side and shares one call per minute across every open tab, staying inside NTA's fair-use limit. If NTA rate-limits, it serves the last snapshot instead of failing.
+- **Read 2 files, not the whole archive.** The realtime feed only has GTFS route IDs. The Worker uses HTTP Range requests to read the timetable ZIP's central directory (including ZIP64), then fetches and inflates just `agency.txt` and `routes.txt`.
+- **Headings from raw GPS.** The feed has no direction, so the bearing is worked out from successive positions. A Cron Trigger plus Workers KV keeps the previous snapshot, so arrows are there the moment the page opens.
+- **Private by design.** Saved stops live in server secrets and only reach a browser holding a key, so they're not in the public page or the repo.
+
+### ⚡ Features
+- Live positions for 10 Dublin Bus / Go-Ahead routes, filtered by operator so Bus Éireann routes that share a number don't show up
+- Saved stops show the nearest buses as **heading this way** or **moving away**
+- Mobile-first Leaflet + OpenStreetMap UI with route lines and a one-tap refresh
+- Tests run the built Worker against a fake NTA feed and a fake Range-capable timetable server
+- Runs entirely on Cloudflare's free tier
+
+**Skills:** `JavaScript` `Cloudflare Workers` `Workers KV` `Cron Triggers` `GTFS-Realtime` `HTTP Range / ZIP64` `Leaflet`
+
+**Links:** [Live Demo](https://dublin-bus.prasadneeraj2898.workers.dev) · [Repository](https://github.com/Neeraj281998/dublin-bus-live)
+
+---
+
 ## 🧠 JavaMem — Java Memory Visualizer
 **DSA & Memory Education Tool**
 
@@ -269,6 +296,6 @@ People receive dozens of file attachments daily and have to manually download an
 
 <div align="center">
 
-*Last updated: June 2026*
+*Last updated: November 2026*
 
 </div>
