@@ -1,8 +1,8 @@
 # 💫 About Me
 
-Backend Engineer (2 yrs production) + AI Researcher (1 yr MSc — Dublin City University).
+Backend Engineer (20 months in production) + AI Researcher (1-year MSc — Dublin City University).
 
-I build things that ship: 10+ Spring Boot microservices in production, a production LLM agent (QuerySense) that achieved 98.8% query latency reduction, and an ETL pipeline that cut a 24-hour manual reporting process down to under 5 minutes.
+I build things that ship: 10 Spring Boot microservices in production, a deployed LLM agent (QuerySense) that cut query latency by 98.8%, and an ETL pipeline that cut a 24-hour manual reporting process down to under 5 minutes.
 
 My work sits at the intersection of backend systems and applied AI — I care about systems that are reliable, measurable, and actually deployed. Not demos.
 
@@ -59,6 +59,7 @@ Currently seeking **Backend / AI Engineer roles** — Dublin, United Kingdom, or
 ### Domain
 ![ISO 20022](https://img.shields.io/badge/ISO_20022-Payment_Messaging-0B3D91?style=for-the-badge)
 ![XML/XSD](https://img.shields.io/badge/XML_%2F_XSD-Validation-4B5563?style=for-the-badge)
+
 ---
 
 ## 🏆 GitHub Trophies
@@ -83,8 +84,8 @@ Currently seeking **Backend / AI Engineer roles** — Dublin, United Kingdom, or
 ### Software Engineer Intern — AlignBits LLC
 **Jan 2023 – Feb 2023**
 
-- Optimised Spring Boot REST APIs reducing response time by **20%** in first 6 weeks using profiling tools — leading directly to full-time offer.
-- Wrote unit tests achieving **95% code coverage**; caught 12 critical bugs before production.
+- Optimised Spring Boot REST APIs using profiling tools, reducing response time by **20%** in the first 6 weeks — leading directly to a full-time offer.
+- Wrote unit tests achieving **95% code coverage**, catching 12 critical bugs before production.
 
 ---
 
@@ -113,7 +114,7 @@ Thesis: Generative model architectures (DCGAN/CGAN) for synthetic data generatio
 
 ## 🔍 Featured Projects
 
-### 🚀 PayStruct
+## 🚀 PayStruct — ISO 20022 Address Repair Pipeline
 
 **Rules-first AI repair pipeline for ISO 20022 payment addresses.** Banks are moving postal addresses in payment messages from free text to structured fields, and an LLM will happily "repair" a messy address and get it quietly wrong. PayStruct lets the AI propose and plain code decide: a Python rules engine goes first, a Claude agent handles only what the rules can't, and a deterministic verifier (validation, grounding, completeness) is the only route to publishing. Anything uncertain goes to a person.
 
@@ -132,10 +133,12 @@ Thesis: Generative model architectures (DCGAN/CGAN) for synthetic data generatio
 
 *Synthetic data only. Implements a documented subset of CBPR+ address rules; not certified or production-ready.*
 
-## ⚡ QuerySense — PostgreSQL AI Query Optimizer
-**Production LLM Agent · Rule Engine + Claude API**
+---
 
-EXPLAIN ANALYZE has existed for 30 years. It prints terrifying output that most developers ignore. I built QuerySense to fix that — paste a slow query, get back plain English: what's slow, why, and exactly how to fix it. With before/after proof.
+## ⚡ QuerySense — PostgreSQL AI Query Optimizer
+**Deployed LLM Agent · Rule Engine + Claude API**
+
+EXPLAIN ANALYZE has existed for decades, and most developers ignore its intimidating output. I built QuerySense to fix that — paste a slow query, get back plain English: what's slow, why, and exactly how to fix it. With before/after proof.
 
 ### ✦ The Architecture Decision That Matters
 The rule engine runs **before** Claude, not after. Deterministic rules catch known patterns instantly (free, always correct). Claude only runs for explanation and nuance. Every senior engineer asks *"what if the LLM is wrong?"* — this answers that question.
@@ -157,19 +160,19 @@ def analyze(plan):
 - **PartialIndexOpportunityRule** — suggests partial indexes for constant-value WHERE filters
 
 ### ⚡ Features
-- **Before/after benchmarking** — applies fix in a rollback transaction, measures real execution time — confirmed **98.8% latency reduction** on missing-index queries
+- **Before/after benchmarking** — applies the fix inside a rolled-back transaction and measures real execution time — confirmed **98.8% latency reduction** on missing-index queries
 - **Evaluation layer** — verifies the plan actually changed (Seq Scan → Bitmap Heap Scan), not just timing
 - **Redis caching** — same query never hits the Claude API twice (24h TTL)
 - **History persistence** — every analysis saved to PostgreSQL for audit and replay
 - **CLI tool** — Typer + Rich with formatted benchmark tables and coloured severity output
 - **Web UI** — single-file professional dark demo, zero framework
-- **Seed database** — 261K rows across 5 tables, no indexes intentionally — so QuerySense finds real slow queries out of the box
+- **Seed database** — 261K rows across 5 intentionally unindexed tables, so QuerySense finds real slow queries out of the box
 
 ### 📊 Benchmark Results
 | Query | Before | After | Improvement |
 |-------|--------|-------|-------------|
 | `SELECT * FROM orders WHERE user_id = 5` | 46.8 ms | 0.032 ms | ↓ 98.8% |
-| `SELECT * FROM orders WHERE created_at > '2024-01-01'` | 5.6 ms | 5.0 ms | n/a (low selectivity — honest) |
+| `SELECT * FROM orders WHERE created_at > '2024-01-01'` | 5.6 ms | 5.0 ms | ↓ 10.7% (low selectivity — index barely helps) |
 | JOIN query (3 tables, 200K rows) | 141 ms | 121 ms | ↓ 13.9% |
 
 ### 🏗 Stack
@@ -263,22 +266,20 @@ Most people learn SQL by memorising syntax. The deeper issue is the lack of a cl
 ## 📬 SmartMail Drive Sync Engine
 **Production-Grade Gmail → Google Drive Automation**
 
-People receive dozens of file attachments daily and have to manually download and organise them in Google Drive — error-prone, time-consuming, and easy to forget. I built an automation pipeline that handles this end-to-end with zero duplication and crash-safe reliability.
+People receive dozens of attachments daily and have to download and organise them by hand in Google Drive — error-prone, time-consuming, and easy to forget. I built an automation pipeline that handles this end-to-end with zero duplication and crash-safe reliability.
 
 ### ✦ Key Design Decisions
 - **Message-level idempotency** via MySQL persistence — guaranteed exactly-once processing even across crashes and restarts
 - **Fault-tolerant pipeline** — crash-safe, restart-safe, rate-limit aware
 - **Dual execution modes** — scheduled (every 3 minutes via APScheduler) + on-demand REST trigger
 - **OAuth2 authentication** — secure, permissioned access to Gmail and Google Drive APIs
-- Human-readable file renaming with sender-based local organisation
+- Human-readable file renaming, with local folders organised by sender
 
 **Skills:** `Python` `FastAPI` `Gmail API` `Google Drive API` `MySQL` `OAuth2` `APScheduler`
 
-**Links:** [Repository](https://github.com/Neeraj281998/mail-to-drive-pipeline/blob/110be8e59f1d86f1a194fd87e484c2c3ba7e6c25/README.md)
+**Links:** [Repository](https://github.com/Neeraj281998/mail-to-drive-pipeline)
 
 ---
-
-
 
 ## 📜 Certifications
 
